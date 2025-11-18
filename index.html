@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@latest/fonts/remixicon.css" />
+  <link rel="shortcut icon" href="/assets/ico/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <title>Share Modal</title>
+</head>
+
+<body>
+
+  <button class="view-modal"><i class="ri-share-forward-fill"></i> Share</button>
+
+  <div class="popup">
+    <header>
+      <span>Share link</span>
+      <div class="close" title="Close"><i class="ri-close-fill"></i></div>
+    </header>
+    <div class="content">
+      <p>Share this link via...</p>
+      <ul class="icons">
+        <a href="#" class="facebook-icon">
+          <i class="ri-facebook-fill"></i>
+          <span class="tooltip">Facebook</span>
+        </a>
+        <a href="#" class="twitter-x-icon">
+          <i class="ri-twitter-x-fill"></i>
+          <span class="tooltip">X (Twitter)</span>
+        </a>
+        <a href="#" class="instagram-icon">
+          <i class="ri-instagram-line"></i>
+          <span class="tooltip">Instagram</span>
+        </a>
+        <a href="#" class="whatsapp-icon">
+          <i class="ri-whatsapp-line"></i>
+          <span class="tooltip">WhatsApp</span>
+        </a>
+        <a href="#" class="telegram-icon">
+          <i class="ri-telegram-2-fill"></i>
+          <span class="tooltip">Telegram</span>
+        </a>
+      </ul>
+      <p>Or copy link below</p>
+      <div class="field">
+        <i class="ri-link-m"></i>
+        <input type="text" value="example.com/share-link" name="share-link" disabled>
+        <button id="copy-btn">Copy</button>
+      </div>
+      <span class="toast">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <script src="/js/script.js"></script>
+</body>
+
+</html>

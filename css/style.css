@@ -1,0 +1,338 @@
+@import url("https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* ========== ROOT ========== */
+:root {
+  /* Colors */
+  --main-color: #7d2ae8;
+  --white-color: #f2f2f2;
+  --dark-color: #181818;
+  --dark-color-bg: #4b4b4b;
+  --border-primary: #999999;
+  --border-secondary: #dddddd;
+
+  /* Font Size */
+  --fs-s: clamp(0.75rem, 0.7vw, 0.875rem);
+  --fs-n: clamp(1rem, 1.5vw, 1.125rem);
+  --fs-m: clamp(1.25rem, 1.6vw, 1.5rem);
+  --fs-l: clamp(1.5rem, 2vw, 2rem);
+  --fs-xl: clamp(2rem, 3vw, 2.5rem);
+  --fs-xxl: clamp(3rem, 6vw, 3.5rem);
+
+  /* Font Weight */
+  --fw-300: 300;
+  --fw-400: 400;
+  --fw-500: 500;
+  --fw-600: 600;
+  --fw-700: 700;
+  --fw-800: 800;
+
+  /* Max-width */
+  --max-width: 1280px;
+}
+
+/* ========== RESET ========== */
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-size: 100%;
+  font-family: "Albert Sans", sans-serif;
+}
+
+body {
+  color: #000;
+  background: var(--dark-color);
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ========== Show Modal ========== */
+.view-modal,
+.popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+button {
+  outline: none;
+  font-size: var(--fs-n);
+  font-weight: var(--fw-500);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  transition: transform 0.3s ease;
+}
+
+.view-modal {
+  padding: 10px 25px;
+  color: var(--main-color);
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 0 5px var(--main-color), 0 0 15px var(--main-color), 0 0 40px var(--main-color);
+  }
+
+  &:active {
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+}
+
+/* ========== Pop Up ========== */
+.popup {
+  transform: translate(-50%, -50%) scale(0.5);
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  max-width: 400px;
+  width: 90%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease;
+}
+
+.popup.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.popup.pop {
+  animation: bounce 0.3s ease;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+.popup :is(header, .icons) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.popup header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ebedf9;
+}
+
+header span {
+  font-size: var(--fs-l);
+  font-weight: var(--fw-600);
+}
+
+header .close,
+.icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+header .close {
+  color: #000;
+  height: var(--fs-xl);
+  width: var(--fs-xl);
+  background: #f2f3fb;
+  cursor: pointer;
+}
+
+.popup .content {
+  margin: 1.25rem 0;
+}
+
+.content p {
+  font-size: var(--fs-n);
+}
+
+.content .icons {
+  margin: 1rem 0 1.25rem 0;
+}
+
+.icons a {
+  color: var(--icon-color);
+  position: relative;
+  height: 3.125rem;
+  width: 3.125rem;
+  font-size: var(--fs-m);
+  flex-shrink: 0;
+  border: 1px solid var(--border-secondary);
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+
+  &:hover {
+    color: #fff;
+    background: var(--icon-color);
+    border-color: var(--border-primary);
+  }
+}
+
+.icons a .tooltip {
+  position: absolute;
+  top: -2rem;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-500);
+  white-space: nowrap;
+  text-align: center;
+  background: #454545;
+  padding: 0.25rem 0.5rem;
+  color: #fff;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform .3s ease;
+}
+
+.icons a .tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border: 5px solid;
+  border-color: #454545 transparent transparent transparent;
+}
+
+.icons a:hover .tooltip {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.facebook-icon {
+  --icon-color: #1877f2;
+}
+
+.twitter-x-icon {
+  --icon-color: #000000;
+}
+
+.instagram-icon {
+  --icon-color: #c32aa3;
+}
+
+.whatsapp-icon {
+  --icon-color: #25d366;
+}
+
+.telegram-icon {
+  --icon-color: #0088cc;
+}
+
+.content .field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 5px 0 -5px 0;
+  height: 45px;
+  border: 1px solid var(--border-secondary);
+  border-radius: 4px;
+  padding: 0 5px;
+  transition: border-color 0.2s ease;
+}
+
+.content .field.active {
+  border-color: var(--main-color);
+}
+
+.field i {
+  width: 35px;
+  height: auto;
+  text-align: center;
+  font-size: var(--fs-m);
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.content .field.active i {
+  color: var(--main-color);
+}
+
+.field input,
+.field input:disabled {
+  color: #000;
+  background: transparent;
+  border: none;
+  outline: none;
+  height: 100%;
+  width: 100%;
+  font-size: var(--fs-n);
+  font-weight: var(--fw-400);
+  text-overflow: ellipsis;
+}
+
+.field button {
+  padding: 5px 18px;
+  color: #fff;
+  background: var(--main-color);
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.content .toast {
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--fs-s);
+  text-align: center;
+  color: #fff;
+  background: #454545;
+  padding: 0.25rem 1rem;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: bottom 0.6s ease, opacity 0.3s ease;
+}
+
+.content .toast.inner {
+  bottom: 0.5rem;
+  opacity: 1;
+  transition-duration: 0.3s;
+}
+
+.content .toast.outer {
+  bottom: 3rem;
+  opacity: 0;
+}
